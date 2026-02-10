@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Victoria ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+min-height:100vh;
+background:linear-gradient(-45deg,#7f1d1d,#4c0519,#be123c,#881337);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+overflow-x:hidden;
+font-family:'Poppins',sans-serif;
+color:white;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* INTRO QUESTION GATE */
+#introScreen{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle,#7f1d1d,#1f0005);
+z-index:100;
+text-align:center;
+padding:20px;
+overflow:hidden;
+}
+
+/* Floating intro hearts */
+.introHeart{
+position:absolute;
+font-size:22px;
+animation:introFloat 8s linear infinite;
+opacity:0.8;
+}
+
+@keyframes introFloat{
+0%{transform:translateY(100vh) scale(0.8);opacity:0;}
+10%{opacity:1;}
+100%{transform:translateY(-120vh) scale(1.4);opacity:0;}
+}
+
+#introScreen h1{
+font-family:'Dancing Script',cursive;
+font-size:clamp(2.2rem,7vw,3.5rem);
+margin-bottom:15px;
+animation:glowTitle 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowTitle{
+from{text-shadow:0 0 10px #ff4d6d,0 0 20px #ff1493;}
+to{text-shadow:0 0 25px #ff69b4,0 0 45px #ff1493;}
+}
+
+.questionBox{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:25px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 40px rgba(255,0,120,0.5);
+max-width:400px;
+animation:floatBox 4s ease-in-out infinite;
+}
+
+@keyframes floatBox{
+0%{transform:translateY(0px);} 
+50%{transform:translateY(-10px);} 
+100%{transform:translateY(0px);} 
+}
+
+.questionBox p{
+margin-bottom:15px;
+font-size:1rem;
+}
+
+.questionBox input{
+padding:12px 20px;
+border-radius:25px;
+border:none;
+outline:none;
+margin-bottom:15px;
+width:100%;
+text-align:center;
+}
+
+.questionBox button{
+padding:10px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#7f1d1d;
+font-weight:bold;
+cursor:pointer;
+animation:pulseBtn 2s infinite;
+}
+
+@keyframes pulseBtn{
+0%{box-shadow:0 0 0px rgba(255,255,255,0.7);} 
+50%{box-shadow:0 0 20px rgba(255,255,255,1);} 
+100%{box-shadow:0 0 0px rgba(255,255,255,0.7);} 
+}
+
+.errorMsg{
+color:#ffb3c6;
+margin-top:10px;
+font-size:0.9rem;
+}
+
+/* MAIN CONTENT */
+.overlay{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:120px 20px 80px;
+background:radial-gradient(circle at top,#be123c,#4c0519 60%,#1f0005);
+position:relative;
+overflow:hidden;
+}
+
+/* SPARKLES */
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white,0 0 20px pink;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;transform:scale(0.8);} 
+to{opacity:1;transform:scale(1.5);} 
+}
+
+.overlay h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(2.2rem,6vw,3.5rem);
+margin-bottom:20px;
+}
+
+.message{
+max-width:800px;
+font-size:clamp(1rem,2.5vw,1.2rem);
+line-height:1.9;
+margin-bottom:40px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+width:100%;
+max-width:900px;
+margin-top:40px;
+}
+
+.gallery img{
+width:100%;
+height:380px;
+object-fit:cover;
+border-radius:35px;
+border:6px solid white;
+box-shadow:0 20px 60px rgba(255,77,109,0.6);
+}
+
+#galentinePopup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:white;
+color:#7f1d1d;
+padding:40px;
+border-radius:30px;
+text-align:center;
+z-index:200;
+transition:0.4s;
+}
+
+#galentinePopup.show{
+display:block;
+transform:translate(-50%,-50%) scale(1);
+}
+
+.galBtn{
+margin:10px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#7f1d1d;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+#ending{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:radial-gradient(circle,#ff1493,#7f1d1d,#000);
+color:white;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+z-index:300;
+overflow:hidden;
+animation:endingGlow 3s ease-in-out infinite alternate;
+}
+
+#ending.show{display:flex;}
+
+@keyframes endingGlow{
+from{box-shadow:0 0 40px #ff1493 inset;}
+to{box-shadow:0 0 120px #ff69b4 inset;}
+}
+
+.endingHeart{
+position:absolute;
+font-size:30px;
+animation:floatEnding 6s linear forwards;
+pointer-events:none;
+}
+
+@keyframes floatEnding{
+0%{transform:translateY(0) scale(0.8);opacity:0;}
+10%{opacity:1;}
+100%{transform:translateY(-120vh) scale(1.5);opacity:0;}
+}
+
+</style>
+</head>
+<body>
+
+<div id="introScreen">
+<h1>Before You Enter... 💌</h1>
+<div class="questionBox">
+<p>What is ur nickname ? 💖</p>
+<input type="text" id="answerInput" placeholder="Type your answer here">
+<button id="unlockBtn">Enter My World ✨</button>
+<div class="errorMsg" id="errorMsg"></div>
+</div>
+</div>
+
+<div class="overlay" id="mainContent" style="display:none;">
+<h1>  Kamjinga kangu Victoria, My Beautiful Princess 👑</h1>
+<div class="message">
+You are powerful. You are magic. You are unforgettable.<br><br>
+Your heart is rare, your energy is golden, and your presence is a blessing.<br><br>
+Forever grateful for you. Forever choosing you as my best friend. 💖✨
+</div>
+
+<audio id="bgMusic" loop>
+<source src="victoria-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="gallery">
+<img src="photo1.jpg" alt="Victoria Photo 1">
+<img src="photo2.jpg" alt="Victoria Photo 2">
+</div>
+</div>
+
+<div id="galentinePopup">
+<h2>Will You Be My Galentine? 💕</h2>
+<button class="galBtn" id="yesBtn">YESSS 💖</button>
+<button class="galBtn" id="noBtn">No 😭</button>
+</div>
+
+<div id="ending">
+<h1>FOREVER MY FAVORITE PERSON 💖👑</h1>
+<p>You are my once in a lifetime best friend ✨</p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const unlockBtn = document.getElementById("unlockBtn");
+const answerInput = document.getElementById("answerInput");
+const errorMsg = document.getElementById("errorMsg");
+const introScreen = document.getElementById("introScreen");
+const mainContent = document.getElementById("mainContent");
+const popup = document.getElementById("galentinePopup");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const ending = document.getElementById("ending");
+const music = document.getElementById("bgMusic");
+
+// CHANGE THIS ANSWER ONLY
+const correctAnswer = "princess";
+
+// Intro floating hearts generator
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="introHeart";
+heart.innerHTML=["💖","💕","💘","✨"][Math.floor(Math.random()*4)];
+heart.style.left=Math.random()*100+"vw";
+document.getElementById("introScreen").appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+},600);
+
+unlockBtn.addEventListener("click", function(){
+if(answerInput.value.trim().toLowerCase() === correctAnswer.toLowerCase()){
+introScreen.style.display = "none";
+mainContent.style.display = "flex";
+
+music.volume = 0;
+music.play().then(()=>{
+let vol=0;
+const fade=setInterval(()=>{
+if(vol<1){vol+=0.05;music.volume=vol;}else{clearInterval(fade);} 
+},200);
+});
+
+createSparkles();
+setTimeout(()=>popup.classList.add("show"),4000);
+}else{
+errorMsg.textContent = "Hmm… that’s not our special word 💭";
+}
+});
+
+function createSparkles(){
+for(let i=0;i<40;i++){
+const spark=document.createElement("div");
+spark.className="sparkle";
+spark.style.top=Math.random()*100+"%";
+spark.style.left=Math.random()*100+"%";
+document.querySelector(".overlay").appendChild(spark);
+}
+}
+
+noBtn.addEventListener("mouseover", function(){
+noBtn.style.position="relative";
+noBtn.style.left=Math.random()*150+"px";
+});
+
+yesBtn.addEventListener("click", function(){
+popup.style.display="none";
+ending.classList.add("show");
+
+for(let i=0;i<200;i++){
+const blast=document.createElement("div");
+const emojis=["💖","💘","💝","💕","✨","🎉"];
+blast.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+blast.style.position="fixed";
+blast.style.left="50vw";
+blast.style.top="50vh";
+blast.style.fontSize=(Math.random()*35+20)+"px";
+blast.style.pointerEvents="none";
+blast.style.zIndex="400";
+blast.style.transition="all 1.8s cubic-bezier(.17,.67,.83,.67)";
+document.body.appendChild(blast);
+
+setTimeout(()=>{
+blast.style.left=Math.random()*100+"vw";
+blast.style.top=Math.random()*100+"vh";
+blast.style.transform="rotate("+(Math.random()*720)+"deg) scale(0.5)";
+blast.style.opacity="0";
+},50);
+
+setTimeout(()=>blast.remove(),2000);
+}
+
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="endingHeart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.bottom="-20px";
+ending.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+});
+
+});
+</script>
+
+</body>
+</html>
+
